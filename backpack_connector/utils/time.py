@@ -4,7 +4,7 @@ import datetime as _dt
 
 
 def now_ms() -> int:
-    return int(_dt.datetime.utcnow().timestamp() * 1000)
+    return int(_dt.datetime.now(_dt.timezone.utc).timestamp() * 1000)
 
 
 def to_datetime(ms: int) -> _dt.datetime:
