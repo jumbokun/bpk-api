@@ -1,5 +1,11 @@
 # Backpack Connector (Python)
 
+[Donate / 支持作者](http://buymeacoffee.com/jumbokun)
+
+中文文档: 请查看 `README.zh-CN.md`（见本仓库根目录）。
+
+Prompt: 本项目严格依据 `backpack_python_connector_prompt.md` 实施与扩展（见根目录，强烈建议先阅读以理解签名与接口约定）。
+
 Pure HTTP/WebSocket connector for Backpack Exchange with ED25519 auth.
 
 ## Install
@@ -62,8 +68,19 @@ bpx private history deposit-address --blockchain Solana
 bpx ws watch --streams ticker.ETH_USDC,depth.ETH_USDC
 ```
 
+## Project Prompt (Important)
+- We followed the detailed build spec in `backpack_python_connector_prompt.md` to implement:
+  - ED25519 instruction-based signing
+  - Public + Private REST (incl. WAPI histories)
+  - WebSocket with signed subscribe & reconnect
+  - Auto-Lend-aware balances (see `bpx private balances`)
+- Read that prompt for the full scope, behavior and TODOs.
+
 ## Notes
 - Signs per-instruction string: `instruction=<X>&[k=v...]&timestamp=<ms>&window=<ms>`.
 - For GET, signs query params; for POST/DELETE, signs JSON body.
 - WebSocket supports (optional) signed subscribe.
  - `balances` merges `/capital` and `/capital/collateral` so totals include Auto‑Lend (`lendQuantity`).
+
+## Donate
+If this saved you time, consider a coffee: http://buymeacoffee.com/jumbokun
